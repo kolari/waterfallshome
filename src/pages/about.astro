@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import { BOOKING_HOME } from '../data/properties';
+---
+<Base title="About your hosts" description="Who runs Waterfallshome, and why we chose Oakhurst.">
+  <article class="wrap prose page">
+    <h1>About us</h1>
+
+    <!-- TODO: replace with your own story. Who you are, why Oakhurst, how you found the waterfall house, what you made for the houses. -->
+    <p>[Your names and a line about who you are.]</p>
+    <p>We made much of the furniture and art in our houses ourselves. We wanted places that feel lived in and made by hand, not staged.</p>
+    <p>We answer messages ourselves. If you have a question about the houses, the park or the drive, ask us.</p>
+
+    <p><a class="button" href={BOOKING_HOME}>Check dates</a></p>
+  </article>
+</Base>
+
+<style>
+  .page { padding-block: 3.5rem; }
+</style>

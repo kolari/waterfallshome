@@ -1,0 +1,103 @@
+---
+import '../styles/global.css';
+import { BOOKING_HOME } from '../data/properties';
+
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  jsonLd?: object;
+}
+
+const { title, description, image, jsonLd } = Astro.props;
+const fullTitle = title === 'Waterfallshome' ? 'Waterfallshome | Stays near Yosemite’s south gate' : `${title} | Waterfallshome`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const path = Astro.url.pathname;
+const nav = [
+  { href: '/stays/', label: 'Stays' },
+  { href: '/stories/', label: 'Stories' },
+  { href: '/about/', label: 'About' },
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title="Waterfallshome stories" href="/rss.xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="preconnect" href="https://assets.hospitable.com" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    {image && <meta property="og:image" content={image} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap bar">
+        <a class="mark" href="/">Waterfallshome</a>
+        <nav aria-label="Main">
+          {nav.map((n) => (
+            <a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>
+          ))}
+          <a class="book" href={BOOKING_HOME}>Book a stay</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main"><slot /></main>
+
+    <footer class="site-footer">
+      <div class="wrap foot">
+        <div>
+          <p class="mark">Waterfallshome</p>
+          <p>Three stays in Oakhurst, California, on the road to Yosemite’s south entrance.</p>
+        </div>
+        <ul>
+          <li><a href="/stays/">Stays</a></li>
+          <li><a href="/stories/">Stories</a></li>
+          <li><a href="/about/">About</a></li>
+          <li><a href={BOOKING_HOME}>Book direct</a></li>
+        </ul>
+        <ul>
+          <li><a href="https://instagram.com/waterfallshome">Instagram</a></li>
+          <li><a href="https://facebook.com/waterfallshome">Facebook</a></li>
+          <li><a href="/rss.xml">RSS</a></li>
+        </ul>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .skip { position: absolute; left: -999px; }
+  .skip:focus { left: 1rem; top: 1rem; background: var(--paper); padding: 0.5rem 1rem; z-index: 10; }
+
+  .site-header { border-bottom: 1px solid var(--stone); background: var(--paper); }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1rem; flex-wrap: wrap; }
+  .mark {
+    font-family: var(--display); font-variation-settings: 'wdth' 62; font-weight: 800;
+    font-size: 1.5rem; letter-spacing: -0.01em; color: var(--ink); text-decoration: none; margin: 0;
+  }
+  nav { display: flex; align-items: center; gap: 1.5rem; font-family: var(--display); font-variation-settings: 'wdth' 90; font-size: 1rem; }
+  nav a { color: var(--ink); text-decoration: none; }
+  nav a[aria-current='page'] { text-decoration: underline; text-decoration-color: var(--bark); text-decoration-thickness: 2px; text-underline-offset: 0.35em; }
+  nav a.book { color: var(--bark); font-weight: 650; }
+  @media (max-width: 34rem) { nav { gap: 1rem; } nav a.book { display: none; } }
+
+  .site-footer { background: var(--ink); color: var(--stone); margin-top: 6rem; padding-block: 3.5rem; font-size: 1rem; }
+  .foot { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 2rem; }
+  .foot .mark { color: var(--paper); margin-bottom: 0.5rem; }
+  .foot ul { list-style: none; margin: 0; padding: 0; line-height: 2; }
+  .foot a { color: var(--paper); text-decoration: none; }
+  .foot a:hover { color: var(--lichen); }
+  @media (max-width: 40rem) { .foot { grid-template-columns: 1fr 1fr; } .foot > div { grid-column: 1 / -1; } }
+</style>

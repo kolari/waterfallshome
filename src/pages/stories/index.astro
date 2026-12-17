@@ -1,0 +1,36 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+
+const stories = (await getCollection('stories', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+const fmt = (d: Date) => d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+---
+<Base title="Stories" description="History of Oakhurst, Yosemite and the Sierra foothills, written by the hosts of Waterfallshome.">
+  <section class="wrap head">
+    <h1>Stories</h1>
+    <p class="prose">Oakhurst was a ranch town, a lumber town and a stage stop before it was a gateway to Yosemite. These are the stories behind the places you drive past on Highway 41.</p>
+  </section>
+  <ol class="wrap list">
+    {stories.map((s) => (
+      <li>
+        <a href={`/stories/${s.id}/`}>
+          <h2>{s.data.title}</h2>
+          <p>{s.data.description}</p>
+          <time datetime={s.data.date.toISOString()}>{fmt(s.data.date)}</time>
+        </a>
+      </li>
+    ))}
+  </ol>
+</Base>
+
+<style>
+  .head { padding-block: 3.5rem 2rem; }
+  .list { list-style: none; display: grid; gap: 0; }
+  .list li { border-top: 2px solid var(--ink); }
+  .list li:last-child { border-bottom: 2px solid var(--ink); }
+  .list a { display: block; padding: 1.75rem 0; color: var(--ink); text-decoration: none; max-width: var(--measure); }
+  .list a:hover h2 { color: var(--creek); }
+  time { font-family: var(--display); font-variation-settings: 'wdth' 85; font-size: 0.95rem; color: var(--creek); }
+</style>

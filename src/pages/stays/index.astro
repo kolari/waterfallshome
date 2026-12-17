@@ -1,0 +1,38 @@
+---
+import Base from '../../layouts/Base.astro';
+import { properties } from '../../data/properties';
+---
+<Base title="Stays near Yosemite’s south entrance" description="Three places to stay in Oakhurst, California: the Waterfall House, the Rock Room and the Artist’s Retreat.">
+  <section class="wrap head">
+    <h1>Stays</h1>
+    <p class="prose">Two of these share a house built into the rocks above a waterfall. The third is a whole home with a view west over the foothills. All three are 10 minutes from Oakhurst and about half an hour from the park.</p>
+  </section>
+  <div class="wrap list">
+    {properties.map((p) => (
+      <a class="row" href={`/stays/${p.slug}/`}>
+        <img src={p.hero} alt={p.heroAlt} loading="lazy" width="1200" height="800" />
+        <div>
+          <h2>{p.name}</h2>
+          <ul class="facts">
+            <li>Sleeps {p.sleeps}</li>
+            {p.bedrooms && <li>{p.bedrooms} bedrooms</li>}
+            <li>{p.baths} {p.baths === 1 ? 'bath' : 'baths'}</li>
+          </ul>
+          <p>{p.summary}</p>
+          <span class="go">See {p.name}</span>
+        </div>
+      </a>
+    ))}
+  </div>
+</Base>
+
+<style>
+  .head { padding-block: 3.5rem 2rem; }
+  .list { display: grid; gap: 4rem; }
+  .row { display: grid; grid-template-columns: 1.3fr 1fr; gap: 2.5rem; align-items: center; color: var(--ink); text-decoration: none; }
+  .row:nth-child(even) img { order: 2; }
+  .row img { aspect-ratio: 3 / 2; object-fit: cover; width: 100%; }
+  .go { font-family: var(--display); font-variation-settings: 'wdth' 90; font-weight: 650; color: var(--bark); text-decoration: underline; text-underline-offset: 0.3em; }
+  .row:hover h2 { color: var(--creek); }
+  @media (max-width: 48rem) { .row { grid-template-columns: 1fr; gap: 1.25rem; } .row:nth-child(even) img { order: 0; } }
+</style>
