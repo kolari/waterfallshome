@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import { BOOKING_HOME } from '../data/properties';
+---
+<Base title="Page not found" description="This page doesn't exist.">
+  <section class="wrap prose page">
+    <h1>Wrong turn.</h1>
+    <p>This page doesn’t exist. The waterfall is still where we left it.</p>
+    <p><a href="/">Go to the homepage</a> or <a href={BOOKING_HOME}>check dates</a>.</p>
+  </section>
+</Base>
+
+<style>
+  .page { padding-block: 5rem; }
+</style>

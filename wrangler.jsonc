@@ -1,0 +1,9 @@
+{
+  // Cloudflare Workers static-assets config. Astro builds to ./dist.
+  "name": "waterfallshome",
+  "compatibility_date": "2026-12-10",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}
