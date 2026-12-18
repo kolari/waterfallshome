@@ -33,6 +33,13 @@ const opening = (body = '') => {
   const cut = plain.slice(0, 170);
   return cut.slice(0, cut.lastIndexOf(' ')) + '…';
 };
+// Magazine rhythm for the cards after the feature. Repeats every five stories:
+// a wide card, a tall card dropped lower, then three across (the middle one with its title over the photo).
+const rhythm = ['wide', 'tall', 'third', 'overlay', 'third'] as const;
+const slot = (i: number, hasImage: boolean) => {
+  const r = rhythm[i % rhythm.length];
+  return r === 'overlay' && !hasImage ? 'third' : r;
+};
 const primaryTopic = (s: (typeof all)[number]) =>
   (active && s.data.tags.includes(active) ? topicBySlug[active] : topicBySlug[s.data.tags[0]])?.name;
 ---
@@ -47,11 +54,13 @@ const primaryTopic = (s: (typeof all)[number]) =>
 
 {feature && (
   <a class:list={['feature', { 'no-image': !feature.data.image }]} href={`/stories/${feature.id}/`}>
-    {feature.data.image ? (
-      <img src={feature.data.image} alt={feature.data.imageAlt ?? ''} width="1600" height="1000" fetchpriority="high" />
-    ) : (
-      <blockquote class="opening big">{opening(feature.body)}</blockquote>
-    )}
+    <div class="feature-media">
+      {feature.data.image ? (
+        <img src={feature.data.image} alt={feature.data.imageAlt ?? ''} width="1600" height="1000" fetchpriority="high" />
+      ) : (
+        <blockquote class="opening big">{opening(feature.body)}</blockquote>
+      )}
+    </div>
     <div class="feature-text">
       {primaryTopic(feature) && <span class="kicker">{primaryTopic(feature)}</span>}
       <h2>{feature.data.title}</h2>
@@ -62,21 +71,28 @@ const primaryTopic = (s: (typeof all)[number]) =>
 )}
 
 {rest.length > 0 && (
-  <ul class="grid">
-    {rest.map((s) => (
-      <li>
-        <a class:list={['card', { 'no-image': !s.data.image }]} href={`/stories/${s.id}/`}>
-          {s.data.image ? (
-            <img src={s.data.image} alt="" loading="lazy" width="900" height="600" />
-          ) : (
-            <blockquote class="opening">{opening(s.body)}</blockquote>
-          )}
-          {primaryTopic(s) && <span class="kicker">{primaryTopic(s)}</span>}
-          <h3>{s.data.title}</h3>
-          <p>{s.data.description}</p>
-        </a>
-      </li>
-    ))}
+  <ul class="mag">
+    {rest.map((s, i) => {
+      const kind = slot(i, !!s.data.image);
+      return (
+        <li class={kind}>
+          <a class:list={['card', { 'no-image': !s.data.image }]} href={`/stories/${s.id}/`}>
+            <div class="media">
+              {s.data.image ? (
+                <img src={s.data.image} alt="" loading="lazy" width="1200" height="900" />
+              ) : (
+                <blockquote class="opening">{opening(s.body)}</blockquote>
+              )}
+            </div>
+            <div class="text">
+              {primaryTopic(s) && <span class="kicker">{primaryTopic(s)}</span>}
+              <h3>{s.data.title}</h3>
+              <p>{s.data.description}</p>
+            </div>
+          </a>
+        </li>
+      );
+    })}
   </ul>
 )}
 
@@ -96,59 +112,97 @@ const primaryTopic = (s: (typeof all)[number]) =>
     display: block; font-family: var(--text); font-weight: 700; font-size: 0.8rem;
     letter-spacing: 0.02em; color: var(--creek); margin-bottom: 0.5rem;
   }
-
-  /* Feature: big photo on the left, story on the right. Stacks on phones. */
-  .feature {
-    display: grid; grid-template-columns: 7fr 5fr; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center;
-    color: var(--ink); text-decoration: none; padding-bottom: clamp(3rem, 6vw, 4.5rem);
-    border-bottom: 1px solid var(--stone); margin-bottom: clamp(3rem, 6vw, 4.5rem);
-  }
-  .feature img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
-  .feature h2 { font-size: clamp(1.6rem, 3vw, 2.25rem); margin-bottom: 0.75rem; }
-  .feature p { font-size: 1.05rem; color: var(--body); margin-bottom: 1.25rem; }
-  .read {
-    display: inline-block; font-family: var(--display); font-weight: 500; font-size: 0.95rem;
-    border-bottom: 1px solid var(--ink); padding-bottom: 2px;
-  }
-  .feature:hover h2, .card:hover h3 { color: var(--creek); }
-  .feature:hover .read { color: var(--creek); border-color: var(--creek); }
+  .media { overflow: hidden; }
+  .media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+  a:hover .media img { transform: scale(1.03); }
 
   /* Typographic panel for stories without a photo */
   .opening {
-    margin: 0; background: #f6f3f9; color: var(--ink);
+    margin: 0; height: 100%; background: #f6f3f9; color: var(--ink);
     font-family: var(--display); font-weight: 500; font-size: 1.05rem; line-height: 1.5;
-    padding: 1.75rem; aspect-ratio: 3 / 2; display: flex; align-items: flex-end;
-    border-top: 3px solid var(--creek);
+    padding: 1.75rem; display: flex; align-items: flex-end; border-top: 3px solid var(--creek);
   }
-  .opening.big { aspect-ratio: 4 / 3; font-size: clamp(1.25rem, 2.4vw, 1.75rem); padding: clamp(1.75rem, 4vw, 3rem); }
+  .opening::before { content: '\201C'; position: absolute; font-size: 5rem; line-height: 1; color: var(--creek); opacity: 0.35; transform: translate(-0.25rem, -1rem); }
+  .opening { position: relative; }
 
-  /* Card grid: 3 across on desktop, 2 on tablets, 1 on phones */
-  .grid {
+  /* Feature: photo across most of the row, a white text panel overlapping its lower right corner */
+  .feature {
+    display: grid; grid-template-columns: repeat(12, 1fr); align-items: end;
+    color: var(--ink); text-decoration: none; margin-bottom: clamp(4rem, 8vw, 6.5rem);
+  }
+  .feature-media { grid-column: 1 / 10; grid-row: 1; aspect-ratio: 16 / 10; }
+  .feature-text {
+    grid-column: 8 / 13; grid-row: 1; z-index: 1; background: var(--paper);
+    padding: clamp(1.5rem, 3vw, 2.5rem); margin-bottom: -2.5rem;
+    box-shadow: 0 1px 0 var(--stone), 0 18px 40px -24px rgb(38 14 67 / 0.35);
+  }
+  .feature h2 { font-size: clamp(1.6rem, 2.8vw, 2.2rem); margin-bottom: 0.75rem; }
+  .feature p { font-size: 1rem; color: var(--body); margin-bottom: 1.25rem; }
+  .read { display: inline-block; font-family: var(--display); font-weight: 500; font-size: 0.95rem; border-bottom: 1px solid var(--ink); padding-bottom: 2px; }
+  .feature:hover h2, .card:hover h3 { color: var(--creek); }
+  .feature:hover .read { color: var(--creek); border-color: var(--creek); }
+
+  /* Magazine grid: 12 columns, cards of different widths and heights */
+  .mag {
     list-style: none; padding: 0; margin: 0;
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(2.5rem, 4vw, 3.5rem) 2rem;
+    display: grid; grid-template-columns: repeat(12, 1fr); gap: clamp(3rem, 5vw, 4.5rem) clamp(1.25rem, 2.5vw, 2rem);
+    align-items: start;
   }
   .card { display: block; color: var(--ink); text-decoration: none; }
-  .card img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
-  .card img, .card .opening { margin-bottom: 1.1rem; }
+  .card .media { margin-bottom: 1.1rem; }
   .card h3 { font-size: 1.15rem; margin-bottom: 0.4rem; }
-  .card p {
-    font-size: 0.95rem; color: var(--body); margin: 0;
-    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+  .card p { font-size: 0.95rem; color: var(--body); margin: 0; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+
+  .wide { grid-column: span 7; }
+  .wide .media { aspect-ratio: 16 / 10; }
+  .wide h3 { font-size: clamp(1.35rem, 2.2vw, 1.7rem); }
+  .wide p { max-width: 46ch; font-size: 1rem; }
+
+  .tall { grid-column: span 5; margin-top: clamp(4rem, 10vw, 8rem); }
+  .tall .media { aspect-ratio: 4 / 5; }
+  .tall .opening { font-size: clamp(1.1rem, 1.8vw, 1.4rem); padding: 2.25rem; }
+
+  .third { grid-column: span 4; }
+  .third .media { aspect-ratio: 1; }
+
+  /* Overlay: title sits on the photo */
+  .overlay { grid-column: span 4; margin-top: clamp(1.5rem, 4vw, 3rem); }
+  .overlay .card { position: relative; color: #fff; }
+  .overlay .media { aspect-ratio: 3 / 4; margin: 0; }
+  .overlay .text {
+    position: absolute; inset: auto 0 0 0; padding: 1.5rem 1.25rem 1.25rem;
+    background: linear-gradient(to top, rgb(20 10 35 / 0.8), rgb(20 10 35 / 0));
+  }
+  .overlay .kicker { color: #ffc2d1; }
+  .overlay h3 { color: #fff; }
+  .overlay p { color: rgb(255 255 255 / 0.85); -webkit-line-clamp: 2; }
+  .overlay .card:hover h3 { color: #fff; text-decoration: underline; text-underline-offset: 0.2em; }
+
+  /* Tablet: two columns, wide cards span both */
+  @media (max-width: 60rem) {
+    .feature-media { grid-column: 1 / 13; }
+    .feature-text { grid-column: 2 / 12; grid-row: 2; margin: -4rem 0 0; }
+    .mag { grid-template-columns: repeat(2, 1fr); }
+    .wide { grid-column: span 2; }
+    .tall, .third, .overlay { grid-column: span 1; margin-top: 0; }
+    .tall .media, .overlay .media { aspect-ratio: 3 / 4; }
   }
 
-  @media (max-width: 60rem) {
-    .grid { grid-template-columns: repeat(2, 1fr); }
-  }
+  /* Phone: one column. Big cards stay big; the rest become compact rows. */
   @media (max-width: 44rem) {
-    .feature { grid-template-columns: 1fr; gap: 1.25rem; }
-    .feature img, .opening.big { aspect-ratio: 3 / 2; }
-    .grid { grid-template-columns: 1fr; gap: 1.75rem; }
-    .card { display: grid; grid-template-columns: 7rem 1fr; column-gap: 1rem; align-items: start; }
-    .card img, .card .opening { grid-row: span 3; margin: 0; aspect-ratio: 1; }
-    .card .opening { font-size: 0; padding: 0; align-items: center; justify-content: center; overflow: hidden; }
-    .card .opening::before { content: '\201C'; font-size: 3.5rem; line-height: 1; color: var(--creek); transform: translateY(0.4rem); }
-    .card .kicker { margin-bottom: 0.2rem; }
-    .card h3 { font-size: 1.05rem; }
-    .card p { -webkit-line-clamp: 2; font-size: 0.9rem; }
+    .feature-text { grid-column: 1 / 13; margin: -3rem 1rem 0; padding: 1.25rem 1.25rem 1.5rem; }
+    .feature-media { aspect-ratio: 4 / 3; }
+    .mag { grid-template-columns: 1fr; gap: 2.25rem; }
+    .wide, .tall, .third, .overlay { grid-column: 1; }
+    .tall .media { aspect-ratio: 4 / 3; }
+    .overlay .media { aspect-ratio: 4 / 5; }
+    .third .card { display: grid; grid-template-columns: 7rem 1fr; column-gap: 1rem; align-items: start; }
+    .third .media { margin: 0; aspect-ratio: 1; }
+    .third h3 { font-size: 1.05rem; }
+    .third p { -webkit-line-clamp: 2; font-size: 0.9rem; }
+    .third .opening { font-size: 0; padding: 0; align-items: center; justify-content: center; }
+    .third .opening::before { position: static; font-size: 3.5rem; opacity: 1; transform: translateY(0.4rem); }
   }
+
+  @media (prefers-reduced-motion: reduce) { .media img { transition: none; } a:hover .media img { transform: none; } }
 </style>
