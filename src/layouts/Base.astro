@@ -42,8 +42,8 @@ const nav = [
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <header class="site-header">
-      <div class="wrap bar">
-        <a class="mark" href="/"><img src="/logo.png" alt="" width="40" height="40" />Waterfallshome</a>
+      <div class="bar">
+        <a class="mark" href="/"><img src="/logo.png" alt="Waterfallshome home" width="60" height="60" /></a>
         <nav aria-label="Main">
           {nav.map((n) => (
             <a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>
@@ -81,18 +81,20 @@ const nav = [
   .skip { position: absolute; left: -999px; }
   .skip:focus { left: 1rem; top: 1rem; background: var(--paper); padding: 0.5rem 1rem; z-index: 10; }
 
-  .site-header { border-bottom: 1px solid var(--stone); background: var(--paper); }
-  .bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1rem; flex-wrap: wrap; }
+  /* Mirrors the Hospitable booking header: sticky, white, no rule, 60px logo, 40px side padding */
+  .site-header { position: sticky; top: 0; z-index: 20; background: var(--paper); }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 92px; padding: 16px 40px; flex-wrap: wrap; }
   .mark {
     font-family: var(--display); font-weight: 600;
     font-size: 1.5rem; letter-spacing: -0.01em; color: var(--ink); text-decoration: none; margin: 0;
     display: inline-flex; align-items: center; gap: 0.6rem;
   }
-  .mark img { width: 40px; height: 40px; }
+  .mark img { width: 60px; height: 60px; display: block; }
+  @media (max-width: 40rem) { .bar { padding: 12px 20px; min-height: 76px; } .mark img { width: 48px; height: 48px; } }
   nav { display: flex; align-items: center; gap: 1.5rem; font-family: var(--display); font-size: 1rem; }
   nav a { color: var(--ink); text-decoration: none; }
   nav a[aria-current='page'] { text-decoration: underline; text-decoration-color: var(--bark); text-decoration-thickness: 2px; text-underline-offset: 0.35em; }
-  nav a.book { color: var(--ink); font-weight: 500; border: 1px solid var(--ink); border-radius: 16px; padding: 0.45em 1.1em; }
+  nav a.book { font-family: var(--text); color: var(--ink); font-weight: 600; font-size: 16px; line-height: 24px; border: 1px solid var(--ink); border-radius: 16px; padding: 10px 32px; }
   nav a.book:hover { background: var(--ink); color: #fff; }
   @media (max-width: 34rem) { nav { gap: 1rem; } nav a.book { display: none; } }
 
