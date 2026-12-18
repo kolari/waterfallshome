@@ -4,6 +4,8 @@ description: 'A ranch meadow full of ash trees, a stagecoach road to Yosemite, a
 date: 2026-12-16
 draft: false
 tags: ['history', 'oakhurst']
+image: '/photos/oakhurst-welcome-sign.jpg'
+imageAlt: 'The carved Welcome to Oakhurst sign on a hillside, with the foothills and blue sky behind'
 sources:
   - title: 'Bill Coate, "Fresno Flats lost out to Oakhurst," The Madera Tribune'
     url: 'https://www.maderatribune.com/single-post/fresno-flats-lost-out-to-oakhurst'
