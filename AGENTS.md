@@ -44,7 +44,8 @@ sources:
     url: 'https://example.com/page'
 ---
 
-Body in markdown. Use ## for section headings. No # headings in the body.
+Body in markdown. Use plain, descriptive ## headings only when a story has two or more
+distinct parts. No # headings in the body.
 ```
 
 - `title`: under 60 characters. Plain and specific. Says what the story is about.
@@ -85,9 +86,38 @@ The hosts write this site. Write the way they talk: plain, direct and specific.
 
 ## Structure and SEO
 
-- 800 to 1,500 words. Each story answers one clear question a traveler would search, like "how did Oakhurst get its name" or "best time to see Yosemite waterfalls."
-- Open with two or three sentences that hook and answer the question fast. No throat-clearing.
-- Three to six `##` sections with plain, descriptive headings.
+Each story answers one clear question a traveler would search, like "how did Oakhurst get its name" or "best time to see Yosemite waterfalls." Readers are on a phone or laptop, usually planning a trip, not standing at the spot.
+
+**Short and modular.** One question per story. When a topic is big, split it into a short series of self-contained stories and link them to each other, instead of writing one long piece.
+
+### Length
+
+- **Default: 300 to 600 words.** Long enough to rank in search and give AI assistants real facts. Short enough to read in two or three minutes.
+- **Quick guides** (a single tip, a seasonal note, one place): 150 to 300 words is fine.
+- **Over 800 words:** split it into a series unless a human asked for a long piece.
+- Existing longer stories (like the Fresno Flats story) stay as they are. Don't shorten published stories unless asked.
+
+### Shape
+
+1. **Hook (one sentence):** the most interesting fact or the direct answer.
+2. **Core story:** what happened or what to know, why it matters, and one detail people will remember.
+3. **Practical close (when it fits):** where to see it today, how far it is from the houses, what to check before going.
+
+Every story must stand on its own, so a reader can arrive from Google on any story and follow it without reading others first.
+
+### Sentences
+
+- One idea per sentence. Most sentences under 20 words. Use an occasional longer sentence when an explanation needs it.
+
+### Images
+
+- Images are optional. Use only owner-supplied photos (see Copyright). Never add an image just to fill space.
+- To add one, set `image: '/photos/<file>.jpg'` and `imageAlt:` in the frontmatter. Write alt text that describes what is in the photo.
+- If a story would really benefit from a photo the owners don't have yet, say so in the PR ("A photo of the flume at Fresno Flats Historical Village would help.").
+
+### Links and facts
+
+- Open fast. No throat-clearing.
 - **Link to at least one other story** (`/stories/<slug>/`) and to a relevant stay page (`/stays/waterfall-house/`, `/stays/rock-room/`, `/stays/artists-retreat/`) where it fits naturally. Don't add sales pitches. Every story page already ends with a "Stay where the story happened" block.
 - Mention real places by full name the first time ("Fresno Flats Historical Village", "Mariposa Grove of Giant Sequoias").
 - Distances and drive times must match `src/data/properties.ts`: about 10 minutes to downtown Oakhurst, about 30 minutes to the south entrance, about 1 hour to Yosemite Valley with no traffic.
@@ -110,6 +140,9 @@ The hosts write this site. Write the way they talk: plain, direct and specific.
 - [ ] Frontmatter complete; tags only from the allowed list; title under 60 characters; description 120 to 160 characters
 - [ ] Every fact traceable to a listed source; disagreements noted; nothing invented
 - [ ] No em dashes; none of the banned phrases; active voice
+- [ ] Length fits "Structure and SEO" (default 300 to 600 words; split anything over 800 into a series)
+- [ ] One question per story; self-contained; one idea per sentence
+- [ ] Images only from owner-supplied photos, with alt text; any photo you wish you had is noted in the PR
 - [ ] At least one link to another story and one to a stay page, if it fits
 - [ ] No copied sentences; at most one short quote per source
 - [ ] PR description lists sources and anything unverified
