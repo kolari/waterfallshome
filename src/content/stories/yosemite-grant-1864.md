@@ -35,7 +35,7 @@ The landscape architect Frederick Law Olmsted later explained the worry behind i
 
 The act granted California the Yosemite Valley, about 15 miles long, and the Mariposa Big Tree Grove. The state had to accept it on strict conditions. The land had to be held for public use, resort and recreation. It had to stay inalienable for all time, meaning the state could never sell it.
 
-The governor and eight unpaid commissioners would manage it. Governor Frederick Low accepted the grant in September 1864. The commissioners chose Galen Clark as the local guardian, and he kept that job for 24 years.
+The governor and eight unpaid commissioners would manage it. Governor Frederick Low accepted the grant in September 1864. The commissioners chose Galen Clark as the local guardian. He held the job until 1880, returned in 1889 and retired in 1897.
 
 Olmsted, a commissioner himself, wrote a report in 1865 on how to manage the grant. He argued that small damage allowed today would grow huge once visitors numbered in the millions.
 

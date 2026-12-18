@@ -17,7 +17,7 @@ sources:
     url: 'https://www.dignitymemorial.com/obituaries/fresno-ca/rodger-jensen-12993897'
 ---
 
-Our property on Hidden Falls Road was once part of the compound of Rodger B. Jensen, a World War II bomber pilot from Fresno who later became one of the Central Valley's best-known farmers.
+Our property on Nelder Creek was once part of the compound of Rodger B. Jensen, a World War II bomber pilot from Fresno who later became one of the Central Valley's best-known farmers.
 
 We are the fourth owners of this house. Earlier owners passed the story of Rodger along to us. He lived next door, on the same land along Nelder Creek. Long ago, he split the lots and sold them. Our town has an older name too, and we tell that story in [how Fresno Flats became Oakhurst](/stories/fresno-flats-to-oakhurst/).
 
