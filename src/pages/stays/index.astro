@@ -9,20 +9,24 @@ import { properties } from '../../data/properties';
   </section>
   <div class="wrap list">
     {properties.map((p) => (
-      <a class="row" href={`/stays/${p.slug}/`}>
-        <img src={p.hero} alt={p.heroAlt} loading="lazy" width="1200" height="800" />
+      <article class="row">
+        <a class="pic" href={`/stays/${p.slug}/`}>
+          <img src={p.hero} alt={p.heroAlt} loading="lazy" width="1200" height="800" />
+        </a>
         <div>
-          <h2>{p.name}</h2>
+          <h2><a href={`/stays/${p.slug}/`}>{p.name}</a></h2>
           <ul class="facts">
             <li>Sleeps {p.sleeps}</li>
             {p.bedrooms && <li>{p.bedrooms} bedrooms</li>}
             <li>{p.baths} {p.baths === 1 ? 'bath' : 'baths'}</li>
           </ul>
           <p>{p.summary}</p>
-          <span class="go">See {p.name}</span>
+          <div class="actions">
+            <a class="button" href={p.bookingUrl}>Check dates</a>
+            <a class="go" href={`/stays/${p.slug}/`}>See photos and details</a>
+          </div>
         </div>
-      </a>
-      <p class="book-row"><a class="button" href={p.bookingUrl}>Check dates for {p.name}</a></p>
+      </article>
     ))}
   </div>
 </Base>
@@ -30,11 +34,12 @@ import { properties } from '../../data/properties';
 <style>
   .head { padding-block: 3.5rem 2rem; }
   .list { display: grid; gap: 4rem; }
-  .book-row { margin: -2.5rem 0 0; display: flex; justify-content: flex-end; }
-  .row { display: grid; grid-template-columns: 1.3fr 1fr; gap: 2.5rem; align-items: center; color: var(--ink); text-decoration: none; }
-  .row:nth-child(even) img { order: 2; }
-  .row img { aspect-ratio: 3 / 2; object-fit: cover; width: 100%; }
-  .go { font-family: var(--display); font-variation-settings: 'wdth' 90; font-weight: 650; color: var(--bark); text-decoration: underline; text-underline-offset: 0.3em; }
-  .row:hover h2 { color: var(--creek); }
-  @media (max-width: 48rem) { .row { grid-template-columns: 1fr; gap: 1.25rem; } .row:nth-child(even) img { order: 0; } }
+  .row { display: grid; grid-template-columns: 1.3fr 1fr; gap: 2.5rem; align-items: center; }
+  .row:nth-child(even) .pic { order: 2; }
+  .pic img { aspect-ratio: 3 / 2; object-fit: cover; width: 100%; }
+  .row h2 a { color: var(--ink); text-decoration: none; }
+  .row h2 a:hover { color: var(--creek); }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem; margin-top: 1.25rem; }
+  .go { font-family: var(--display); font-variation-settings: 'wdth' 90; font-weight: 650; color: var(--ink); text-underline-offset: 0.3em; }
+  @media (max-width: 48rem) { .row { grid-template-columns: 1fr; gap: 1.25rem; } .row:nth-child(even) .pic { order: 0; } }
 </style>
