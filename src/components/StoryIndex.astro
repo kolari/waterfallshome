@@ -122,7 +122,7 @@ const primaryTopic = (s: (typeof all)[number]) =>
     font-family: var(--display); font-weight: 500; font-size: 1.05rem; line-height: 1.5;
     padding: 1.75rem; display: flex; align-items: flex-end; border-top: 3px solid var(--creek);
   }
-  .opening::before { content: '\201C'; position: absolute; font-size: 5rem; line-height: 1; color: var(--creek); opacity: 0.35; transform: translate(-0.25rem, -1rem); }
+  .opening::before { content: '\201C'; position: absolute; top: 1rem; left: 1.5rem; font-size: 4.5rem; line-height: 1; color: var(--creek); opacity: 0.4; }
   .opening { position: relative; }
 
   /* Feature: photo across most of the row, a white text panel overlapping its lower right corner */
@@ -171,7 +171,8 @@ const primaryTopic = (s: (typeof all)[number]) =>
   .overlay .media { aspect-ratio: 3 / 4; margin: 0; }
   .overlay .text {
     position: absolute; inset: auto 0 0 0; padding: 1.5rem 1.25rem 1.25rem;
-    background: linear-gradient(to top, rgb(20 10 35 / 0.8), rgb(20 10 35 / 0));
+    background: linear-gradient(to top, rgb(20 10 35 / 0.88) 0%, rgb(20 10 35 / 0.6) 55%, rgb(20 10 35 / 0));
+    padding-top: 4rem;
   }
   .overlay .kicker { color: #ffc2d1; }
   .overlay h3 { color: #fff; }
@@ -202,6 +203,7 @@ const primaryTopic = (s: (typeof all)[number]) =>
     .third p { -webkit-line-clamp: 2; font-size: 0.9rem; }
     .third .opening { font-size: 0; padding: 0; align-items: center; justify-content: center; }
     .third .opening::before { position: static; font-size: 3.5rem; opacity: 1; transform: translateY(0.4rem); }
+    .opening::before { top: 0.5rem; left: 1rem; font-size: 3.5rem; }
   }
 
   @media (prefers-reduced-motion: reduce) { .media img { transition: none; } a:hover .media img { transform: none; } }
