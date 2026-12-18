@@ -9,6 +9,8 @@ const stories = defineCollection({
     title: z.string(),
     description: z.string(),
     date: z.coerce.date(),
+    // Set this when you revise a story. Shown as "Last updated"; falls back to date.
+    updated: z.coerce.date().optional(),
     image: z.string().optional(),
     imageAlt: z.string().optional(),
     draft: z.boolean().default(false),

@@ -7,7 +7,6 @@ const [lead] = properties;
 const stories = (await getCollection('stories', ({ data }) => !data.draft))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
   .slice(0, 4);
-const fmt = (d: Date) => d.toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 
 // Card photo for each stay on the homepage grid
 const cardImage: Record<string, string> = {
@@ -111,7 +110,6 @@ const jsonLd = {
               <span class="story-title">{s.data.title}</span>
               <span class="story-desc">{s.data.description}</span>
             </a>
-            <time datetime={s.data.date.toISOString()}>{fmt(s.data.date)}</time>
           </li>
         ))}
       </ul>
@@ -164,13 +162,11 @@ const jsonLd = {
 
   /* Stories: quiet list */
   .story-list { list-style: none; padding: 0; margin: 0; max-width: 52rem; }
-  .story-list li { display: grid; grid-template-columns: 1fr auto; gap: 0.5rem 2rem; padding: 1.4rem 0; border-top: 1px solid var(--stone); }
+  .story-list li { padding: 1.4rem 0; border-top: 1px solid var(--stone); }
   .story-list li:last-child { border-bottom: 1px solid var(--stone); }
   .story-list a { text-decoration: none; display: grid; gap: 0.2rem; }
   .story-title { font-family: var(--display); font-weight: 500; font-size: 1.05rem; color: var(--ink); }
   .story-desc { font-size: 0.95rem; color: var(--body); }
   .story-list a:hover .story-title { color: var(--creek); }
-  .story-list time { font-size: 0.85rem; color: #8a8a8a; white-space: nowrap; padding-top: 0.15rem; }
-  @media (max-width: 40rem) { .story-list li { grid-template-columns: 1fr; } }
   .more { margin-top: 1.5rem; font-size: 0.95rem; }
 </style>

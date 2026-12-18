@@ -12,7 +12,7 @@ export async function GET(context) {
     items: stories.map((s) => ({
       title: s.data.title,
       description: s.data.description,
-      pubDate: s.data.date,
+      pubDate: s.data.updated ?? s.data.date,
       link: `/stories/${s.id}/`,
     })),
   });

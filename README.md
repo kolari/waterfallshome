@@ -32,6 +32,7 @@ Create `src/content/stories/your-slug.md`:
 title: 'The 1864 Yosemite Grant'
 description: 'One or two sentences. This is also the Google snippet.'
 date: 2027-01-10
+updated: 2027-03-02   # optional: set when you revise the story
 draft: false
 tags: ['history', 'yosemite']
 sources:

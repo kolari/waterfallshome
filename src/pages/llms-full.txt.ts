@@ -14,7 +14,7 @@ export async function GET() {
     return [
       `# ${s.data.title}`,
       `URL: ${SITE}/stories/${s.id}/`,
-      `Published: ${s.data.date.toISOString().slice(0, 10)}`,
+      `Last updated: ${(s.data.updated ?? s.data.date).toISOString().slice(0, 10)}`,
       `Topics: ${s.data.tags.map((t) => topicBySlug[t].name).join(', ')}`,
       '',
       `> ${s.data.description}`,

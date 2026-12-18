@@ -11,6 +11,7 @@ export async function getStaticPaths() {
 
 const { s } = Astro.props;
 const { Content } = await render(s);
+const updated = s.data.updated ?? s.data.date;
 const fmt = (d: Date) => d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 
 const jsonLd = {
@@ -19,6 +20,7 @@ const jsonLd = {
   headline: s.data.title,
   description: s.data.description,
   datePublished: s.data.date.toISOString(),
+  dateModified: updated.toISOString(),
   image: s.data.image,
   author: { '@type': 'Organization', name: 'Waterfallshome' },
   publisher: { '@type': 'Organization', name: 'Waterfallshome' },
@@ -35,7 +37,7 @@ const jsonLd = {
       <h1>{s.data.title}</h1>
       <p class="dek">{s.data.description}</p>
       <div class="meta">
-        <time datetime={s.data.date.toISOString()}>{fmt(s.data.date)}</time>
+        <span>Last updated <time datetime={updated.toISOString()}>{fmt(updated)}</time></span>
         {s.data.tags.map((t) => <a href={`/stories/topic/${t}/`}>{topicBySlug[t].name}</a>)}
       </div>
     </header>
@@ -75,7 +77,7 @@ const jsonLd = {
   .back { font-family: var(--display); font-size: 1rem; margin-bottom: 1.5rem; }
   .dek { font-size: 1.15rem; line-height: 1.7; color: var(--body); }
   time { font-size: 0.85rem; color: #8a8a8a; }
-  .meta { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; font-size: 0.85rem; }
+  .meta { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; font-size: 0.85rem; color: #8a8a8a; }
   .meta a { color: var(--creek); text-decoration: none; }
   .meta a:hover { text-decoration: underline; }
   .lead-img { margin: 0 0 3rem; }

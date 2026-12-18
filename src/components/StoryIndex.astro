@@ -11,7 +11,6 @@ const all = (await getCollection('stories', ({ data }) => !data.draft)).sort(
 );
 const counts = Object.fromEntries(topics.map((t) => [t.slug, all.filter((s) => s.data.tags.includes(t.slug)).length]));
 const shown = active ? all.filter((s) => s.data.tags.includes(active)) : all;
-const fmt = (d: Date) => d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 ---
 <nav class="topics" aria-label="Story topics">
   <a href="/stories/" aria-current={!active ? 'page' : undefined}>All <span>{all.length}</span></a>
@@ -30,7 +29,6 @@ const fmt = (d: Date) => d.toLocaleDateString('en-US', { month: 'long', day: 'nu
         <p>{s.data.description}</p>
       </a>
       <div class="meta">
-        <time datetime={s.data.date.toISOString()}>{fmt(s.data.date)}</time>
         {s.data.tags.map((t) => <a href={`/stories/topic/${t}/`}>{topicBySlug[t].name}</a>)}
       </div>
     </li>
