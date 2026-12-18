@@ -3,17 +3,29 @@ import Base from '../layouts/Base.astro';
 import { properties, BOOKING_HOME } from '../data/properties';
 import { getCollection } from 'astro:content';
 
-const [lead, ...rest] = properties;
+const [lead] = properties;
 const stories = (await getCollection('stories', ({ data }) => !data.draft))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
-  .slice(0, 3);
+  .slice(0, 4);
+const fmt = (d: Date) => d.toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+
+// Card photo for each stay on the homepage grid
+const cardImage: Record<string, string> = {
+  'waterfall-house': properties[0].gallery[0].src,
+};
+
+// Full-width photo break between stays and stories
+const breakImage = {
+  src: 'https://assets.hospitable.com/property_images/530506/TVHT4xf81MqtoPZdGVBVDpSL2ns0RuoKFFzaVRKV.jpg',
+  alt: 'The Artist’s Retreat lit up at dusk above the foothills',
+};
 
 const route = [
-  { place: 'Our houses', note: 'start here' },
+  { place: 'Our houses', note: 'Start here' },
   { place: 'Oakhurst', note: '10 minutes' },
-  { place: 'South entrance', note: 'about 30 minutes' },
-  { place: 'Mariposa Grove', note: 'just past the gate' },
-  { place: 'Yosemite Valley', note: 'about an hour' },
+  { place: 'South entrance', note: 'About 30 minutes' },
+  { place: 'Mariposa Grove', note: 'Just past the gate' },
+  { place: 'Yosemite Valley', note: 'About an hour' },
 ];
 
 const jsonLd = {
@@ -34,9 +46,9 @@ const jsonLd = {
 >
   <section class="hero">
     <img src={lead.hero} alt={lead.heroAlt} fetchpriority="high" width="1600" height="1067" />
-    <div class="hero-copy wrap">
-      <h1>A waterfall in the backyard. Yosemite up the road.</h1>
-      <p>Three stays in the Oakhurst foothills, 13 to 15 miles from the park’s south entrance.</p>
+    <div class="hero-copy">
+      <h1>A waterfall in the backyard.</h1>
+      <p>Three stays in the Oakhurst foothills, half an hour from Yosemite.</p>
       <div class="actions">
         <a class="button" href={BOOKING_HOME}>Check dates</a>
         <a class="button quiet light" href="/stories/">Read the stories</a>
@@ -44,105 +56,120 @@ const jsonLd = {
     </div>
   </section>
 
-  <section class="intro wrap">
+  <section class="wrap section intro">
     <p class="prose">
-      We run these places for people who want Yosemite by day and quiet by night. Come back from the
-      valley, sit on a deck over moving water, and watch the stars show up over a sky with no city glow.
-      Book here and you deal with us directly, without Airbnb’s service fee.
+      Yosemite by day, quiet by night. Come back from the valley to a deck over moving water and a sky
+      with no city glow. Book here and you deal with us directly, without Airbnb’s service fee.
     </p>
   </section>
 
-  <section class="stays wrap" aria-labelledby="stays-h">
-    <h2 id="stays-h">Where you’ll stay</h2>
+  <section class="wrap stays" aria-labelledby="stays-h">
+    <header class="section-head">
+      <h2 id="stays-h">Where you’ll stay</h2>
+    </header>
     <div class="stay-grid">
-      {[lead, ...rest].map((p, i) => (
-        <a class={`stay ${i === 0 ? 'big' : ''}`} href={`/stays/${p.slug}/`}>
-          <img src={i === 0 ? p.gallery[0].src : p.hero} alt="" loading="lazy" width="1200" height="800" />
-          <div>
-            <h3>{p.name}</h3>
-            <p>{p.short}</p>
-            <ul class="facts">
-              <li>Sleeps {p.sleeps}</li>
-              {p.bedrooms && <li>{p.bedrooms} bedrooms</li>}
-              <li>{p.baths} {p.baths === 1 ? 'bath' : 'baths'}</li>
-            </ul>
-          </div>
+      {properties.map((p) => (
+        <a class="stay" href={`/stays/${p.slug}/`}>
+          <img src={cardImage[p.slug] ?? p.hero} alt="" loading="lazy" width="900" height="1125" />
+          <h3>{p.name}</h3>
+          <ul class="facts">
+            <li>Sleeps {p.sleeps}</li>
+            {p.bedrooms && <li>{p.bedrooms} bedrooms</li>}
+            <li>{p.baths} {p.baths === 1 ? 'bath' : 'baths'}</li>
+          </ul>
         </a>
       ))}
     </div>
   </section>
 
-  <section class="route" aria-labelledby="route-h">
-    <div class="wrap">
+  <section class="wrap section route" aria-labelledby="route-h">
+    <header class="section-head">
       <h2 id="route-h">Up Highway 41</h2>
-      <ol>
-        {route.map((r) => (
-          <li><strong>{r.place}</strong><span>{r.note}</span></li>
-        ))}
-      </ol>
-      <p class="prose">Times assume no traffic. In summer and on holidays, leave before 7 a.m. and you’ll be ahead of the tour buses.</p>
-    </div>
+      <p>Times assume no traffic. In summer, leave before 7 a.m. to beat the tour buses.</p>
+    </header>
+    <ol>
+      {route.map((r) => (
+        <li><strong>{r.place}</strong><span>{r.note}</span></li>
+      ))}
+    </ol>
   </section>
 
+  <figure class="photo-break">
+    <img src={breakImage.src} alt={breakImage.alt} loading="lazy" width="1600" height="900" />
+  </figure>
+
   {stories.length > 0 && (
-    <section class="stories wrap" aria-labelledby="stories-h">
-      <h2 id="stories-h">Stories from the south gate</h2>
-      <p class="prose">The history of Oakhurst, Yosemite and the land between, written by your hosts.</p>
-      <div class="story-list">
+    <section class="wrap section stories" aria-labelledby="stories-h">
+      <header class="section-head">
+        <h2 id="stories-h">Stories from the south gate</h2>
+        <p>The history of Oakhurst, Yosemite and the land between.</p>
+      </header>
+      <ul class="story-list">
         {stories.map((s) => (
-          <a href={`/stories/${s.id}/`} class="story">
-            <h3>{s.data.title}</h3>
-            <p>{s.data.description}</p>
-          </a>
+          <li>
+            <a href={`/stories/${s.id}/`}>
+              <span class="story-title">{s.data.title}</span>
+              <span class="story-desc">{s.data.description}</span>
+            </a>
+            <time datetime={s.data.date.toISOString()}>{fmt(s.data.date)}</time>
+          </li>
         ))}
-      </div>
-      <p><a href="/stories/">All stories</a></p>
+      </ul>
+      <p class="more"><a href="/stories/">All stories</a></p>
     </section>
   )}
 </Base>
 
 <style>
-  .hero { position: relative; min-height: min(88vh, 52rem); display: grid; align-items: end; color: #fff; overflow: hidden; }
+  /* Hero: let the photo lead. Small headline, lower left, light gradient. */
+  .hero { position: relative; height: min(82vh, 48rem); min-height: 30rem; color: #fff; overflow: hidden; }
   .hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgb(16 24 20 / 0.82), rgb(16 24 20 / 0.1) 60%); }
-  .hero-copy { position: relative; z-index: 1; padding-block: 4rem 3.5rem; width: 100%; }
-  .hero h1 { max-width: 16ch; font-size: clamp(2.5rem, 6vw, 4.75rem); line-height: 1.05; color: #fff; }
-  .hero p { font-size: 1.25rem; max-width: 40ch; }
-  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
-  .button.light { color: #fff; box-shadow: inset 0 0 0 1.5px #fff; }
+  .hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgb(20 10 35 / 0.55), rgb(20 10 35 / 0) 45%); }
+  .hero-copy { position: absolute; z-index: 1; left: 40px; bottom: 48px; max-width: 32rem; }
+  .hero h1 { color: #fff; font-size: clamp(1.9rem, 3.4vw, 2.6rem); margin-bottom: 0.35em; }
+  .hero p { font-size: 1.05rem; margin-bottom: 1.5rem; color: rgb(255 255 255 / 0.9); }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .button.light { color: #fff; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.85); }
   .button.light:hover { background: #fff; color: var(--ink); }
+  @media (max-width: 40rem) { .hero-copy { left: 20px; right: 20px; bottom: 32px; } }
 
-  .intro { padding-block: 4.5rem 2rem; }
-  .intro p { font-size: clamp(1.25rem, 2.2vw, 1.6rem); line-height: 1.5; }
+  .intro p { font-size: 1.15rem; line-height: 1.8; color: var(--ink); margin: 0; }
 
-  .stays { padding-block: 2rem; }
-  .stay-grid { display: grid; grid-template-columns: 1.6fr 1fr; gap: 2.5rem 2rem; }
-  .stay { color: var(--ink); text-decoration: none; display: grid; gap: 1rem; align-content: start; }
-  .stay.big { grid-row: span 2; }
-  .stay img { aspect-ratio: 3 / 2; object-fit: cover; width: 100%; }
-  .stay.big img { aspect-ratio: 4 / 5; }
-  .stay h3 { margin-bottom: 0.25rem; }
-  .stay:hover h3 { text-decoration: underline; text-decoration-color: var(--bark); text-decoration-thickness: 2px; }
-  .stay p { margin-bottom: 0.5rem; }
-  @media (max-width: 48rem) { .stay-grid { grid-template-columns: 1fr; } .stay.big { grid-row: auto; } .stay.big img { aspect-ratio: 3 / 2; } }
+  /* Stays: three equal portrait cards */
+  .stay-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+  .stay { color: var(--ink); text-decoration: none; }
+  .stay img { aspect-ratio: 4 / 5; object-fit: cover; width: 100%; margin-bottom: 1.1rem; }
+  .stay h3 { margin-bottom: 0.2rem; }
+  .stay:hover h3 { color: var(--creek); }
+  @media (max-width: 52rem) { .stay-grid { grid-template-columns: 1fr; gap: 2.5rem; } .stay img { aspect-ratio: 3 / 2; } }
 
-  .route { background: var(--band); color: var(--paper); margin-block: 5rem; padding-block: 4rem; }
-  .route h2 { color: #fff; }
-  .route .prose { color: rgb(255 255 255 / 0.8); }
-  .route ol { list-style: none; padding: 0; margin: 2rem 0; display: grid; grid-template-columns: repeat(5, 1fr); position: relative; }
-  .route ol::before { content: ''; position: absolute; left: 0.5rem; right: 0.5rem; top: 0.45rem; height: 2px; background: var(--lichen); }
-  .route li { position: relative; padding-top: 1.75rem; padding-right: 1rem; display: grid; gap: 0.15rem; }
-  .route li::before { content: ''; position: absolute; top: 0; left: 0; width: 1rem; height: 1rem; border-radius: 50%; background: var(--paper); box-shadow: 0 0 0 3px var(--band); }
-  .route li:first-child::before { background: var(--creek); }
-  .route strong { font-family: var(--display); font-weight: 500; font-size: 1.1rem; color: #fff; }
-  .route span { font-size: 1rem; color: var(--lichen); }
+  /* Route: thin line with dots on white */
+  .route ol { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(5, 1fr); position: relative; }
+  .route ol::before { content: ''; position: absolute; left: 5px; right: 5px; top: 5px; height: 1px; background: var(--stone); }
+  .route li { position: relative; padding: 1.75rem 1rem 0 0; display: grid; gap: 0.1rem; }
+  .route li::before { content: ''; position: absolute; top: 0; left: 0; width: 11px; height: 11px; border-radius: 50%; background: var(--paper); border: 1px solid var(--ink); }
+  .route li:first-child::before { background: var(--creek); border-color: var(--creek); }
+  .route strong { font-family: var(--display); font-weight: 500; font-size: 1rem; color: var(--ink); }
+  .route span { font-size: 0.9rem; color: #8a8a8a; }
   @media (max-width: 48rem) {
-    .route ol { grid-template-columns: 1fr; gap: 1.25rem; }
-    .route ol::before { left: 0.45rem; right: auto; top: 0.5rem; bottom: 0.5rem; width: 2px; height: auto; }
+    .route ol { grid-template-columns: 1fr; gap: 1.5rem; }
+    .route ol::before { left: 5px; right: auto; top: 6px; bottom: 6px; width: 1px; height: auto; }
     .route li { padding: 0 0 0 2rem; }
   }
 
-  .story-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 2rem; margin-block: 2rem; }
-  .story { color: var(--ink); text-decoration: none; border-top: 2px solid var(--ink); padding-top: 1rem; }
-  .story:hover h3 { color: var(--creek); }
+  /* Full-width photo, no text */
+  .photo-break { margin: 0; }
+  .photo-break img { width: 100%; height: min(70vh, 40rem); object-fit: cover; }
+
+  /* Stories: quiet list */
+  .story-list { list-style: none; padding: 0; margin: 0; max-width: 52rem; }
+  .story-list li { display: grid; grid-template-columns: 1fr auto; gap: 0.5rem 2rem; padding: 1.4rem 0; border-top: 1px solid var(--stone); }
+  .story-list li:last-child { border-bottom: 1px solid var(--stone); }
+  .story-list a { text-decoration: none; display: grid; gap: 0.2rem; }
+  .story-title { font-family: var(--display); font-weight: 500; font-size: 1.05rem; color: var(--ink); }
+  .story-desc { font-size: 0.95rem; color: var(--body); }
+  .story-list a:hover .story-title { color: var(--creek); }
+  .story-list time { font-size: 0.85rem; color: #8a8a8a; white-space: nowrap; padding-top: 0.15rem; }
+  @media (max-width: 40rem) { .story-list li { grid-template-columns: 1fr; } }
+  .more { margin-top: 1.5rem; font-size: 0.95rem; }
 </style>

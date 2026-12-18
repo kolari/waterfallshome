@@ -98,11 +98,11 @@ const nav = [
   nav a.book:hover { background: var(--ink); color: #fff; }
   @media (max-width: 34rem) { nav { gap: 1rem; } nav a.book { display: none; } }
 
-  .site-footer { background: var(--ink); color: var(--stone); margin-top: 6rem; padding-block: 3.5rem; font-size: 1rem; }
+  .site-footer { border-top: 1px solid var(--stone); color: #8a8a8a; margin-top: clamp(4rem, 9vw, 7.5rem); padding-block: 3rem; font-size: 0.9rem; }
   .foot { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 2rem; }
-  .foot .mark { color: var(--paper); margin-bottom: 0.5rem; }
+  .foot .mark { font-family: var(--display); font-weight: 500; font-size: 1rem; color: var(--ink); margin-bottom: 0.4rem; }
   .foot ul { list-style: none; margin: 0; padding: 0; line-height: 2; }
-  .foot a { color: var(--paper); text-decoration: none; }
-  .foot a:hover { color: var(--lichen); }
+  .foot a { color: var(--body); text-decoration: none; }
+  .foot a:hover { color: var(--creek); }
   @media (max-width: 40rem) { .foot { grid-template-columns: 1fr 1fr; } .foot > div { grid-column: 1 / -1; } }
 </style>

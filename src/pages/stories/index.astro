@@ -26,11 +26,13 @@ const fmt = (d: Date) => d.toLocaleDateString('en-US', { month: 'long', day: 'nu
 </Base>
 
 <style>
-  .head { padding-block: 3.5rem 2rem; }
+  .head { padding-block: 4.5rem 2.5rem; }
   .list { list-style: none; display: grid; gap: 0; }
-  .list li { border-top: 2px solid var(--ink); }
-  .list li:last-child { border-bottom: 2px solid var(--ink); }
+  .list li { border-top: 1px solid var(--stone); }
+  .list li:last-child { border-bottom: 1px solid var(--stone); }
   .list a { display: block; padding: 1.75rem 0; color: var(--ink); text-decoration: none; max-width: var(--measure); }
   .list a:hover h2 { color: var(--creek); }
-  time { font-family: var(--display); font-size: 0.95rem; color: var(--creek); }
+  time { font-size: 0.85rem; color: #8a8a8a; }
+  .list h2 { font-size: 1.15rem; margin-bottom: 0.3rem; }
+  .list p { font-size: 0.95rem; color: var(--body); margin-bottom: 0.4rem; }
 </style>
