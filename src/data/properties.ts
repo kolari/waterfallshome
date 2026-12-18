@@ -65,7 +65,7 @@ export const properties: Property[] = [
       { src: img('18903', '2UkLAUApbwN5WOInhzac4u3iyQUzjJs7pThar23k'), alt: 'Deck with outdoor seating under oaks' },
       { src: img('18903', 'm30pIwugPFhsV3ts3UXmDcPHjbnAYThnok4519gF'), alt: 'Living room with fireplace and timber ceiling' },
       { src: img('18903', '3ZEcn4JHdAHhgVbZGn5TalrpeEWuY8j9xStXnnjo'), alt: 'Open living and dining room' },
-      { src: img('18903', 'uNONWUAuvDaui1OyvWVRXoMo5xGFZMMq53GJ2Ahx'), alt: 'Interior view of the house' },
+      { src: '/photos/waterfall-house-coffee-deck.jpg', alt: 'Coffee mug on the deck rail with the waterfall and boulders behind' },
       { src: img('18903', 'AlN4PneiOhFkUDW9LdA3nfHm0IIK8Pkar3NIIs6e'), alt: 'Interior view of the house' },
       { src: img('18903', 'mrnlZWZKSAj4z02iHoRQivpE8QfnYRdxfZjYao84'), alt: 'Interior view of the house' },
     ],
