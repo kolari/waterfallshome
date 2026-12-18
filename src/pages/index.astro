@@ -94,7 +94,7 @@ const jsonLd = {
     </ol>
   </section>
 
-  <figure class="photo-break">
+  <figure class="wrap photo-break">
     <img src={breakImage.src} alt={breakImage.alt} loading="lazy" width="1600" height="900" />
   </figure>
 
@@ -124,10 +124,10 @@ const jsonLd = {
   /* Hero: let the photo lead. Small headline, lower left, light gradient. */
   .hero { position: relative; height: min(82vh, 48rem); min-height: 30rem; color: #fff; overflow: hidden; }
   .hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgb(20 10 35 / 0.55), rgb(20 10 35 / 0) 45%); }
+  .hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgb(20 10 35 / 0.7), rgb(20 10 35 / 0.25) 40%, rgb(20 10 35 / 0) 65%); }
   .hero-copy { position: absolute; z-index: 1; left: 40px; bottom: 48px; max-width: 32rem; }
   .hero h1 { color: #fff; font-size: clamp(1.9rem, 3.4vw, 2.6rem); margin-bottom: 0.35em; }
-  .hero p { font-size: 1.05rem; margin-bottom: 1.5rem; color: rgb(255 255 255 / 0.9); }
+  .hero p { font-size: 1.1rem; text-shadow: 0 1px 8px rgb(0 0 0 / 0.35); margin-bottom: 1.5rem; color: rgb(255 255 255 / 0.9); }
   .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
   .button.light { color: #fff; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.85); }
   .button.light:hover { background: #fff; color: var(--ink); }
@@ -158,8 +158,8 @@ const jsonLd = {
   }
 
   /* Full-width photo, no text */
-  .photo-break { margin: 0; }
-  .photo-break img { width: 100%; height: min(70vh, 40rem); object-fit: cover; }
+  .photo-break { margin: 0 auto; }
+  .photo-break img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
 
   /* Stories: quiet list */
   .story-list { list-style: none; padding: 0; margin: 0; max-width: 52rem; }
