@@ -5,7 +5,7 @@ date: 2026-12-18
 draft: false
 tags: ['nature', 'trip-planning']
 image: '/photos/night-sky-milky-way-string-lights.jpg'
-imageAlt: 'The Milky Way across a dark sky, with a line of patio string lights in the foreground'
+imageAlt: 'The Milky Way over the Oakhurst foothills, photographed from our deck, with a line of string lights in the foreground'
 sources:
   - title: 'National Park Service, "Stargazing," Yosemite National Park'
     url: 'https://www.nps.gov/yose/planyourvisit/stargazing.htm'
@@ -45,6 +45,6 @@ A thin crescent moon at dusk is worth catching too, before it sets and the stars
 
 ## Or stay put
 
-You don't have to drive anywhere. The back deck at the [Artist's Retreat](/stays/artists-retreat/) faces a wide western sky with very little light below it. The deck at the [Waterfall House](/stays/waterfall-house/) adds the sound of the creek. Turn off the deck lights, bring a blanket, and wait.
+You don't have to drive anywhere. The Milky Way photo at the top of this story was taken from our own deck in November. The back deck at the [Artist's Retreat](/stays/artists-retreat/) faces a wide western sky with very little light below it. The deck at the [Waterfall House](/stays/waterfall-house/) adds the sound of the creek. Turn off the deck lights, bring a blanket, and wait.
 
 For an evening plan in the park, pair this with [sunset at Glacier Point](/stories/glacier-point-sunset/).
