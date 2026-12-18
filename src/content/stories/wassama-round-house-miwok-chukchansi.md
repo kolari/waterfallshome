@@ -4,6 +4,8 @@ description: 'The Wassama Round House near Oakhurst is still a gathering place f
 date: 2026-12-18
 draft: false
 tags: ['history', 'oakhurst']
+image: '/photos/bedrock-mortars-grinding-rock.jpg'
+imageAlt: 'Flat granite bedrock outcrop pocked with dozens of round mortar holes, with tree shadows across the stone and grass around its edges'
 sources:
   - title: 'California State Parks, "Wassama Round House State Historic Park"'
     url: 'https://www.parks.ca.gov/?page_id=586'
