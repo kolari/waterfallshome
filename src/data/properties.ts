@@ -78,8 +78,8 @@ export const properties: Property[] = [
     milesToGate: 15,
     bookingUrl:
       'https://book.waterfallshome.com/property/rock-room-at-waterfallshome-near-yosemite',
-    hero: img('18905', 'LIu3CVP3huuhcAhrvqYbOMABzO3x4AJKja9RA1wj'),
-    heroAlt: 'The waterfall seen from the deck beside the Rock Room',
+    hero: '/photos/rock-room-deck-waterfall.jpg',
+    heroAlt: 'Deck under string lights at dusk, with the waterfall pouring between granite boulders',
     summary:
       'The house was built into the rocks, and this room wraps around a natural granite boulder. You fall asleep to the creek and wake up looking at the waterfall.',
     body: [
@@ -102,11 +102,11 @@ export const properties: Property[] = [
     ],
     gallery: [
       { src: img('18905', 'pQHomoyec3CvfAacOcANIz3XQAyx7lAiHYxhqVmR'), alt: 'Deck and stairs among oaks and boulders' },
+      { src: img('18905', 'LIu3CVP3huuhcAhrvqYbOMABzO3x4AJKja9RA1wj'), alt: 'The waterfall seen from the deck' },
       { src: img('18905', 'D1vZgZTd8BCxzAhHG4yZkqrr7BJvSe45Znu8bGy4'), alt: 'Bright modern room interior' },
       { src: img('18905', 'hLZCJhHqXTPzcDAlwfogafZwgJz7paWQKGZ5YpRL'), alt: 'The house set into the rocks above the creek' },
       { src: img('18905', 'z5oIbCcdqd7STj6aEPmeH4pQQJrveqxdMnU3sv0u'), alt: 'Room interior' },
       { src: img('18905', 'uoYAMc8ZW6mqN8w42hkN03EtWZIe6MGXKE3xFBXF'), alt: 'Room interior' },
-      { src: img('18905', 'CnaITzMP7p3YYiQDMWy8KPwwxWjDeK9AUlv1asUa'), alt: 'Room interior' },
     ],
   },
   {
