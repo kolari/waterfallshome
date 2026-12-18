@@ -4,6 +4,8 @@ description: 'How a Sierra meadow became Bass Lake, a reservoir built for power 
 date: 2026-12-18
 draft: false
 tags: ['oakhurst', 'trip-planning']
+image: '/photos/bass-lake-sunset-reflection.jpg'
+imageAlt: 'Bass Lake at sunset, with pink and orange clouds and the pines and lakeside buildings along the shore reflected in the still water, and a sandy beach in the foreground'
 sources:
   - title: 'Bass Lake Chamber of Commerce, "History of Bass Lake, California"'
     url: 'https://basslakechamber.com/history/'
