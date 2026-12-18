@@ -4,8 +4,8 @@ description: 'The story of Rodger B. Jensen, the Fresno B-29 pilot and farmer wh
 date: 2026-12-18
 draft: false
 tags: ['history', 'oakhurst']
-image: '/photos/rock-room-deck-waterfall.jpg'
-imageAlt: 'Deck under string lights beside the house, with Nelder Creek pouring between granite boulders'
+image: '/photos/nelder-creek-waterfall-aerial.jpg'
+imageAlt: 'Aerial drone view of Nelder Creek cascading down a rocky chute through oaks, with the dark-roofed house and deck just below the falls'
 sources:
   - title: 'Hometown Heroes Radio, "B-29 Pilot on The Last Mission" (episode 645, September 2020)'
     url: 'https://www.hometownheroesradio.com/b-29-pilot-on-the-last-mission/'
@@ -41,4 +41,4 @@ After the war, Rodger farmed for other people. In 1950, he and Hans Sumpf founde
 
 Rodger died on August 5, 2026, at 105. He was buried with full military honors in Fresno.
 
-Today the creek still runs past the deck of the [Waterfall House](/stays/waterfall-house/), and the [Rock Room](/stays/rock-room/) sits downstairs among the rocks.
+Today the creek still runs past the deck of the [Waterfall House](/stays/waterfall-house/), and the [Rock Room](/stays/rock-room/) sits downstairs among the rocks. We will be forever indebted to them for making such a beautiful property inside nature!
