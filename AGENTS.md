@@ -44,7 +44,9 @@ sources:
     url: 'https://example.com/page'
 ---
 
-Body in markdown. Use ## for section headings. No # headings in the body.
+Body in markdown. Usually one short paragraph. No # headings in the body.
+No ## headings in a one-paragraph story; use plain, descriptive ## headings
+only if a longer piece truly needs them.
 ```
 
 - `title`: under 60 characters. Plain and specific. Says what the story is about.
@@ -85,9 +87,42 @@ The hosts write this site. Write the way they talk: plain, direct and specific.
 
 ## Structure and SEO
 
-- 800 to 1,500 words. Each story answers one clear question a traveler would search, like "how did Oakhurst get its name" or "best time to see Yosemite waterfalls."
+Each story answers one clear question a traveler would search, like "how did Oakhurst get its name" or "best time to see Yosemite waterfalls."
+
+**Core approach:** Keep stories short, punchy, and one paragraph where possible. Break bigger topics into multiple small, self-contained stories instead of one very long piece.
+
+### 1. Word count (per point of interest)
+
+- **Quick-Scan / Physical Plaque:** 50 to 100 words (20 to 30 seconds to read). Stick to one core concept per stop. Anything over 50 words should be broken into 2 to 3 short chunks.
+- **Mobile / Digital Story (Single Page or Audio):** 110 to 170 words (about 45 seconds to read; 60 to 90 seconds to listen). Outdoor or walking stops perform better at the lower end (about 100 to 130 words).
+- **Swipeable Story Cards (e.g., Web/App Stories):** 3 to 5 cards max, with 15 to 30 words per card (about 75 to 150 words total).
+- **Hard Ceiling (Hero Stops / Zone Overviews):** 200 to 250 words (max 2 minutes). Beyond this, drop-off rates spike sharply.
+
+### 2. Image count and purpose
+
+- **1 anchor image (required):** A single clear photo of the object or spot so the visitor can immediately confirm they are looking at the right thing.
+- **1 to 3 value-add images (optional):** Only add more images if they show what the visitor cannot see in person:
+  - Historical / before-and-after views
+  - Seasonal changes (e.g., how a landscape looks in another season)
+  - Cross-sections, diagrams, or hidden mechanics
+  - Macro zoom-ins on fine details
+- **Rule of thumb:** Never include multiple angles of something already standing right in front of the visitor.
+
+### 3. The ideal 3-layer structure (progressive disclosure)
+
+To satisfy both skimmers and deep-divers without bloating the story:
+
+1. **Layer 1: The Hook (10 to 15 words):** A headline or single-sentence takeaway visible at a glance.
+2. **Layer 2: The Core Story (75 to 150 words + 1 to 2 images):** Follow a tight narrative beat: anchor to a visible detail ("Notice the..."), explain why it matters, and leave one memorable fact.
+3. **Layer 3: Optional Deep Dive (Tap/Expand):** Technical specs, history, or extra photos hidden behind a "Go deeper" prompt for the small percentage of visitors who want more. The base layer must feel complete on its own.
+
+### 4. Practical constraints
+
+- **Sentence length:** Keep sentences under about 15 words, with one idea per sentence.
+- **Total stops per visit:** Cap a curated route at 15 to 20 stops (covering roughly half the expected visit duration) to prevent cognitive fatigue.
+- **Modularity:** Make every story self-contained so visitors can explore the space in any order without losing the thread.
+
 - Open with two or three sentences that hook and answer the question fast. No throat-clearing.
-- Three to six `##` sections with plain, descriptive headings.
 - **Link to at least one other story** (`/stories/<slug>/`) and to a relevant stay page (`/stays/waterfall-house/`, `/stays/rock-room/`, `/stays/artists-retreat/`) where it fits naturally. Don't add sales pitches. Every story page already ends with a "Stay where the story happened" block.
 - Mention real places by full name the first time ("Fresno Flats Historical Village", "Mariposa Grove of Giant Sequoias").
 - Distances and drive times must match `src/data/properties.ts`: about 10 minutes to downtown Oakhurst, about 30 minutes to the south entrance, about 1 hour to Yosemite Valley with no traffic.
@@ -110,6 +145,10 @@ The hosts write this site. Write the way they talk: plain, direct and specific.
 - [ ] Frontmatter complete; tags only from the allowed list; title under 60 characters; description 120 to 160 characters
 - [ ] Every fact traceable to a listed source; disagreements noted; nothing invented
 - [ ] No em dashes; none of the banned phrases; active voice
+- [ ] Word count fits the limits in "Structure and SEO" (hard ceiling 250 words); one short paragraph where possible
+- [ ] Sentences under about 15 words, one idea per sentence
+- [ ] Story is self-contained and can be read in any order
+- [ ] Images follow the rules in "Structure and SEO": one anchor image, extra images only if they add something the visitor cannot see
 - [ ] At least one link to another story and one to a stay page, if it fits
 - [ ] No copied sentences; at most one short quote per source
 - [ ] PR description lists sources and anything unverified
