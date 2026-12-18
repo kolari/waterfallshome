@@ -14,6 +14,8 @@ const stories = defineCollection({
     image: z.string().optional(),
     imageAlt: z.string().optional(),
     draft: z.boolean().default(false),
+    // Set true to put a story in the big feature slot on the Stories page (needs an image).
+    featured: z.boolean().default(false),
     tags: z.array(z.enum(topicSlugs)).default([]),
     sources: z
       .array(z.object({ title: z.string(), url: z.string().url() }))

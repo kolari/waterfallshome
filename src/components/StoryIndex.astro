@@ -1,5 +1,7 @@
 ---
-// Shared listing for /stories/ and /stories/topic/<slug>/: topic filter links + story list.
+// Shared magazine layout for /stories/ and /stories/topic/<slug>/:
+// topic filters, one large feature story, then a grid of story cards.
+// Stories without a photo get a typographic card that opens with their first line.
 import { getCollection } from 'astro:content';
 import { topics, topicBySlug, type TopicSlug } from '../data/topics';
 
@@ -7,10 +9,32 @@ interface Props { active?: TopicSlug }
 const { active } = Astro.props;
 
 const all = (await getCollection('stories', ({ data }) => !data.draft)).sort(
-  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+  (a, b) =>
+    b.data.date.valueOf() - a.data.date.valueOf() || a.data.title.localeCompare(b.data.title),
 );
 const counts = Object.fromEntries(topics.map((t) => [t.slug, all.filter((s) => s.data.tags.includes(t.slug)).length]));
 const shown = active ? all.filter((s) => s.data.tags.includes(active)) : all;
+
+// Feature: a story marked `featured: true`, else the newest story with a photo, else the newest.
+const feature =
+  shown.find((s) => s.data.featured && s.data.image) ??
+  shown.find((s) => s.data.image) ??
+  shown[0];
+const rest = shown.filter((s) => s !== feature);
+
+// First sentence or two of the body, for text-only cards.
+const opening = (body = '') => {
+  const para = body
+    .split(/\n\s*\n/)
+    .map((p) => p.trim())
+    .find((p) => p && !p.startsWith('#')) ?? '';
+  const plain = para.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/[*_`]/g, '');
+  if (plain.length <= 170) return plain;
+  const cut = plain.slice(0, 170);
+  return cut.slice(0, cut.lastIndexOf(' ')) + '…';
+};
+const primaryTopic = (s: (typeof all)[number]) =>
+  (active && s.data.tags.includes(active) ? topicBySlug[active] : topicBySlug[s.data.tags[0]])?.name;
 ---
 <nav class="topics" aria-label="Story topics">
   <a href="/stories/" aria-current={!active ? 'page' : undefined}>All <span>{all.length}</span></a>
@@ -21,22 +45,44 @@ const shown = active ? all.filter((s) => s.data.tags.includes(active)) : all;
   ))}
 </nav>
 
-<ol class="list">
-  {shown.map((s) => (
-    <li>
-      <a class="story" href={`/stories/${s.id}/`}>
-        <h2>{s.data.title}</h2>
-        <p>{s.data.description}</p>
-      </a>
-      <div class="meta">
-        {s.data.tags.map((t) => <a href={`/stories/topic/${t}/`}>{topicBySlug[t].name}</a>)}
-      </div>
-    </li>
-  ))}
-</ol>
+{feature && (
+  <a class:list={['feature', { 'no-image': !feature.data.image }]} href={`/stories/${feature.id}/`}>
+    {feature.data.image ? (
+      <img src={feature.data.image} alt={feature.data.imageAlt ?? ''} width="1600" height="1000" fetchpriority="high" />
+    ) : (
+      <blockquote class="opening big">{opening(feature.body)}</blockquote>
+    )}
+    <div class="feature-text">
+      {primaryTopic(feature) && <span class="kicker">{primaryTopic(feature)}</span>}
+      <h2>{feature.data.title}</h2>
+      <p>{feature.data.description}</p>
+      <span class="read">Read the story</span>
+    </div>
+  </a>
+)}
+
+{rest.length > 0 && (
+  <ul class="grid">
+    {rest.map((s) => (
+      <li>
+        <a class:list={['card', { 'no-image': !s.data.image }]} href={`/stories/${s.id}/`}>
+          {s.data.image ? (
+            <img src={s.data.image} alt="" loading="lazy" width="900" height="600" />
+          ) : (
+            <blockquote class="opening">{opening(s.body)}</blockquote>
+          )}
+          {primaryTopic(s) && <span class="kicker">{primaryTopic(s)}</span>}
+          <h3>{s.data.title}</h3>
+          <p>{s.data.description}</p>
+        </a>
+      </li>
+    ))}
+  </ul>
+)}
 
 <style>
-  .topics { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 2.5rem; }
+  /* Topic filters */
+  .topics { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 3rem; }
   .topics a {
     font-family: var(--display); font-weight: 500; font-size: 0.875rem; color: var(--ink); text-decoration: none;
     border: 1px solid var(--stone); border-radius: 16px; padding: 0.4em 1em;
@@ -46,14 +92,62 @@ const shown = active ? all.filter((s) => s.data.tags.includes(active)) : all;
   .topics a[aria-current='page'] { background: var(--ink); border-color: var(--ink); color: #fff; }
   .topics a[aria-current='page'] span { color: rgb(255 255 255 / 0.7); }
 
-  .list { list-style: none; padding: 0; margin: 0; }
-  .list li { border-top: 1px solid var(--stone); padding: 1.75rem 0; }
-  .list li:last-child { border-bottom: 1px solid var(--stone); }
-  .story { display: block; color: var(--ink); text-decoration: none; max-width: var(--measure); }
-  .story:hover h2 { color: var(--creek); }
-  .list h2 { font-size: 1.15rem; margin-bottom: 0.3rem; }
-  .list p { font-size: 0.95rem; color: var(--body); margin-bottom: 0.5rem; }
-  .meta { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; font-size: 0.85rem; color: #8a8a8a; }
-  .meta a { color: var(--creek); text-decoration: none; }
-  .meta a:hover { text-decoration: underline; }
+  .kicker {
+    display: block; font-family: var(--text); font-weight: 700; font-size: 0.8rem;
+    letter-spacing: 0.02em; color: var(--creek); margin-bottom: 0.5rem;
+  }
+
+  /* Feature: big photo on the left, story on the right. Stacks on phones. */
+  .feature {
+    display: grid; grid-template-columns: 7fr 5fr; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center;
+    color: var(--ink); text-decoration: none; padding-bottom: clamp(3rem, 6vw, 4.5rem);
+    border-bottom: 1px solid var(--stone); margin-bottom: clamp(3rem, 6vw, 4.5rem);
+  }
+  .feature img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+  .feature h2 { font-size: clamp(1.6rem, 3vw, 2.25rem); margin-bottom: 0.75rem; }
+  .feature p { font-size: 1.05rem; color: var(--body); margin-bottom: 1.25rem; }
+  .read {
+    display: inline-block; font-family: var(--display); font-weight: 500; font-size: 0.95rem;
+    border-bottom: 1px solid var(--ink); padding-bottom: 2px;
+  }
+  .feature:hover h2, .card:hover h3 { color: var(--creek); }
+  .feature:hover .read { color: var(--creek); border-color: var(--creek); }
+
+  /* Typographic panel for stories without a photo */
+  .opening {
+    margin: 0; background: #f6f3f9; color: var(--ink);
+    font-family: var(--display); font-weight: 500; font-size: 1.05rem; line-height: 1.5;
+    padding: 1.75rem; aspect-ratio: 3 / 2; display: flex; align-items: flex-end;
+    border-top: 3px solid var(--creek);
+  }
+  .opening.big { aspect-ratio: 4 / 3; font-size: clamp(1.25rem, 2.4vw, 1.75rem); padding: clamp(1.75rem, 4vw, 3rem); }
+
+  /* Card grid: 3 across on desktop, 2 on tablets, 1 on phones */
+  .grid {
+    list-style: none; padding: 0; margin: 0;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(2.5rem, 4vw, 3.5rem) 2rem;
+  }
+  .card { display: block; color: var(--ink); text-decoration: none; }
+  .card img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+  .card img, .card .opening { margin-bottom: 1.1rem; }
+  .card h3 { font-size: 1.15rem; margin-bottom: 0.4rem; }
+  .card p {
+    font-size: 0.95rem; color: var(--body); margin: 0;
+    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+  }
+
+  @media (max-width: 60rem) {
+    .grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 44rem) {
+    .feature { grid-template-columns: 1fr; gap: 1.25rem; }
+    .feature img, .opening.big { aspect-ratio: 3 / 2; }
+    .grid { grid-template-columns: 1fr; gap: 1.75rem; }
+    .card { display: grid; grid-template-columns: 7rem 1fr; column-gap: 1rem; align-items: start; }
+    .card img, .card .opening { grid-row: span 3; margin: 0; aspect-ratio: 1; }
+    .card .opening { font-size: 0.7rem; padding: 0.75rem; line-height: 1.35; overflow: hidden; }
+    .card .kicker { margin-bottom: 0.2rem; }
+    .card h3 { font-size: 1.05rem; }
+    .card p { -webkit-line-clamp: 2; font-size: 0.9rem; }
+  }
 </style>

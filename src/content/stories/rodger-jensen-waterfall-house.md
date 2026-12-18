@@ -3,6 +3,7 @@ title: 'The Pilot Who Once Owned Our Waterfall'
 description: 'The story of Rodger B. Jensen, the Fresno B-29 pilot and farmer who once owned our waterfall property on Nelder Creek in Oakhurst and lived next door.'
 date: 2026-12-18
 draft: false
+featured: true
 tags: ['history', 'oakhurst']
 image: '/photos/nelder-creek-waterfall-aerial.jpg'
 imageAlt: 'Aerial drone view of Nelder Creek cascading down a rocky chute through oaks, with the dark-roofed house and deck just below the falls'

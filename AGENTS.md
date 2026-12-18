@@ -54,6 +54,7 @@ distinct parts. No # headings in the body.
 - `updated`: set it only when you revise a published story.
 - `tags`: one to three, only from this list: `history`, `oakhurst`, `yosemite`, `trip-planning`, `seasons`, `nature`. The build fails on anything else.
 - `sources`: at least two. See "Facts" below.
+- `featured`: leave it out. The owners choose which story gets the feature slot.
 - New stories go up with `draft: false` in the PR. The human reviewing the PR decides whether it ships.
 
 ## Facts (the most important section)
