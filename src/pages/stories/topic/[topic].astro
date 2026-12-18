@@ -1,0 +1,37 @@
+---
+import Base from '../../../layouts/Base.astro';
+import StoryIndex from '../../../components/StoryIndex.astro';
+import { getCollection } from 'astro:content';
+import { topics } from '../../../data/topics';
+
+// Only build pages for topics that have at least one published story.
+export async function getStaticPaths() {
+  const stories = await getCollection('stories', ({ data }) => !data.draft);
+  return topics
+    .filter((t) => stories.some((s) => s.data.tags.includes(t.slug)))
+    .map((t) => ({ params: { topic: t.slug }, props: { t } }));
+}
+
+const { t } = Astro.props;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: `${t.name} stories`,
+  description: t.description,
+  url: new URL(`/stories/topic/${t.slug}/`, Astro.site).href,
+  isPartOf: { '@type': 'WebSite', name: 'Waterfallshome', url: 'https://waterfallshome.com/' },
+};
+---
+<Base title={`${t.name} | Stories`} description={t.description} jsonLd={jsonLd}>
+  <section class="wrap head">
+    <p class="back"><a href="/stories/">Stories</a></p>
+    <h1>{t.name}</h1>
+    <p class="prose">{t.description}</p>
+  </section>
+  <div class="wrap"><StoryIndex active={t.slug} /></div>
+</Base>
+
+<style>
+  .head { padding-block: 4.5rem 2rem; }
+  .back { font-size: 0.9rem; margin-bottom: 1rem; }
+</style>

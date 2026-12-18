@@ -3,6 +3,7 @@ title: 'How Fresno Flats became Oakhurst'
 description: 'A ranch meadow full of ash trees, a stagecoach road to Yosemite, a robbery nobody would forget, and a name change the old-timers never forgave.'
 date: 2026-12-16
 draft: false
+tags: ['history', 'oakhurst']
 sources:
   - title: 'Bill Coate, "Fresno Flats lost out to Oakhurst," The Madera Tribune'
     url: 'https://www.maderatribune.com/single-post/fresno-flats-lost-out-to-oakhurst'

@@ -1,0 +1,61 @@
+---
+// Shared listing for /stories/ and /stories/topic/<slug>/: topic filter links + story list.
+import { getCollection } from 'astro:content';
+import { topics, topicBySlug, type TopicSlug } from '../data/topics';
+
+interface Props { active?: TopicSlug }
+const { active } = Astro.props;
+
+const all = (await getCollection('stories', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+const counts = Object.fromEntries(topics.map((t) => [t.slug, all.filter((s) => s.data.tags.includes(t.slug)).length]));
+const shown = active ? all.filter((s) => s.data.tags.includes(active)) : all;
+const fmt = (d: Date) => d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+---
+<nav class="topics" aria-label="Story topics">
+  <a href="/stories/" aria-current={!active ? 'page' : undefined}>All <span>{all.length}</span></a>
+  {topics.filter((t) => counts[t.slug] > 0).map((t) => (
+    <a href={`/stories/topic/${t.slug}/`} aria-current={active === t.slug ? 'page' : undefined}>
+      {t.name} <span>{counts[t.slug]}</span>
+    </a>
+  ))}
+</nav>
+
+<ol class="list">
+  {shown.map((s) => (
+    <li>
+      <a class="story" href={`/stories/${s.id}/`}>
+        <h2>{s.data.title}</h2>
+        <p>{s.data.description}</p>
+      </a>
+      <div class="meta">
+        <time datetime={s.data.date.toISOString()}>{fmt(s.data.date)}</time>
+        {s.data.tags.map((t) => <a href={`/stories/topic/${t}/`}>{topicBySlug[t].name}</a>)}
+      </div>
+    </li>
+  ))}
+</ol>
+
+<style>
+  .topics { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 2.5rem; }
+  .topics a {
+    font-family: var(--display); font-weight: 500; font-size: 0.875rem; color: var(--ink); text-decoration: none;
+    border: 1px solid var(--stone); border-radius: 16px; padding: 0.4em 1em;
+  }
+  .topics a span { color: #8a8a8a; font-weight: 400; margin-left: 0.25em; }
+  .topics a:hover { border-color: var(--ink); }
+  .topics a[aria-current='page'] { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .topics a[aria-current='page'] span { color: rgb(255 255 255 / 0.7); }
+
+  .list { list-style: none; padding: 0; margin: 0; }
+  .list li { border-top: 1px solid var(--stone); padding: 1.75rem 0; }
+  .list li:last-child { border-bottom: 1px solid var(--stone); }
+  .story { display: block; color: var(--ink); text-decoration: none; max-width: var(--measure); }
+  .story:hover h2 { color: var(--creek); }
+  .list h2 { font-size: 1.15rem; margin-bottom: 0.3rem; }
+  .list p { font-size: 0.95rem; color: var(--body); margin-bottom: 0.5rem; }
+  .meta { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; font-size: 0.85rem; color: #8a8a8a; }
+  .meta a { color: var(--creek); text-decoration: none; }
+  .meta a:hover { text-decoration: underline; }
+</style>

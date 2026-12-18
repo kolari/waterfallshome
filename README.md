@@ -33,6 +33,7 @@ title: 'The 1864 Yosemite Grant'
 description: 'One or two sentences. This is also the Google snippet.'
 date: 2027-01-10
 draft: false
+tags: ['history', 'yosemite']
 sources:
   - title: 'Source name'
     url: 'https://example.com'
@@ -40,6 +41,8 @@ sources:
 
 Your text here. Use ## for section headings.
 ```
+
+Pick `tags` from the topics in `src/data/topics.ts` (history, oakhurst, yosemite, trip-planning, seasons, nature). Each topic with at least one story gets its own page at `/stories/topic/<slug>/` and a filter button on the Stories page. To add a new topic, add it to that file.
 
 Set `draft: true` to keep a post off the site while you work on it. Every story gets an "Our stays" block at the end, a sitemap entry and an RSS item automatically.
 
@@ -56,3 +59,7 @@ Photos currently load from Hospitable's image CDN (`assets.hospitable.com`). Tha
 5. Leave the `book` CNAME alone. It must stay DNS only (grey cloud) for Hospitable.
 
 Every push to `main` redeploys the site.
+
+## For AI agents
+
+`/llms.txt` is a plain-text summary of the stays (sleeps, distances, highlights, booking links) and an index of stories. `/llms-full.txt` holds the full text of every story. Both rebuild from the same data as the pages, so they stay current with no extra work.

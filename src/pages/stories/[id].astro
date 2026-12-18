@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import { getCollection, render } from 'astro:content';
 import { properties } from '../../data/properties';
+import { topicBySlug } from '../../data/topics';
 
 export async function getStaticPaths() {
   const stories = await getCollection('stories', ({ data }) => !data.draft);
@@ -22,6 +23,9 @@ const jsonLd = {
   author: { '@type': 'Organization', name: 'Waterfallshome' },
   publisher: { '@type': 'Organization', name: 'Waterfallshome' },
   mainEntityOfPage: new URL(`/stories/${s.id}/`, Astro.site).href,
+  keywords: s.data.tags.map((t) => topicBySlug[t].name).join(', '),
+  about: s.data.tags.map((t) => ({ '@type': 'Thing', name: topicBySlug[t].name })),
+  contentLocation: { '@type': 'Place', name: 'Oakhurst, California', address: { '@type': 'PostalAddress', addressLocality: 'Oakhurst', addressRegion: 'CA', addressCountry: 'US' } },
 };
 ---
 <Base title={s.data.title} description={s.data.description} image={s.data.image} jsonLd={jsonLd}>
@@ -30,7 +34,10 @@ const jsonLd = {
       <p class="back"><a href="/stories/">Stories</a></p>
       <h1>{s.data.title}</h1>
       <p class="dek">{s.data.description}</p>
-      <time datetime={s.data.date.toISOString()}>{fmt(s.data.date)}</time>
+      <div class="meta">
+        <time datetime={s.data.date.toISOString()}>{fmt(s.data.date)}</time>
+        {s.data.tags.map((t) => <a href={`/stories/topic/${t}/`}>{topicBySlug[t].name}</a>)}
+      </div>
     </header>
 
     {s.data.image && (
@@ -68,6 +75,9 @@ const jsonLd = {
   .back { font-family: var(--display); font-size: 1rem; margin-bottom: 1.5rem; }
   .dek { font-size: 1.15rem; line-height: 1.7; color: var(--body); }
   time { font-size: 0.85rem; color: #8a8a8a; }
+  .meta { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; font-size: 0.85rem; }
+  .meta a { color: var(--creek); text-decoration: none; }
+  .meta a:hover { text-decoration: underline; }
   .lead-img { margin: 0 0 3rem; }
   .lead-img img { width: 100%; max-height: 70vh; object-fit: cover; }
   .article { line-height: 1.75; }
