@@ -16,8 +16,8 @@ const cardImage: Record<string, string> = {
 
 // Full-width photo break between stays and stories
 const breakImage = {
-  src: 'https://assets.hospitable.com/property_images/530506/TVHT4xf81MqtoPZdGVBVDpSL2ns0RuoKFFzaVRKV.jpg',
-  alt: 'The Artist’s Retreat lit up at dusk above the foothills',
+  src: '/photos/foothills-sunset.jpg',
+  alt: 'Sunset over the Sierra foothills, framed by bare oak branches',
 };
 
 const route = [
@@ -94,8 +94,8 @@ const jsonLd = {
     </ol>
   </section>
 
-  <figure class="wrap photo-break">
-    <img src={breakImage.src} alt={breakImage.alt} loading="lazy" width="1600" height="900" />
+  <figure class="photo-break">
+    <img src={breakImage.src} alt={breakImage.alt} loading="lazy" width="2064" height="885" />
   </figure>
 
   {stories.length > 0 && (
@@ -158,8 +158,9 @@ const jsonLd = {
   }
 
   /* Full-width photo, no text */
-  .photo-break { margin: 0 auto; }
-  .photo-break img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+  .photo-break { margin: 0; }
+  .photo-break img { width: 100%; aspect-ratio: 21 / 9; object-fit: cover; object-position: center bottom; }
+  @media (max-width: 40rem) { .photo-break img { aspect-ratio: 4 / 3; object-position: 70% bottom; } }
 
   /* Stories: quiet list */
   .story-list { list-style: none; padding: 0; margin: 0; max-width: 52rem; }
