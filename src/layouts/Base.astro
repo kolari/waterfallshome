@@ -27,7 +27,7 @@ const nav = [
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.png" type="image/png" />
     <link rel="alternate" type="application/rss+xml" title="Waterfallshome stories" href="/rss.xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="preconnect" href="https://assets.hospitable.com" />
@@ -43,7 +43,7 @@ const nav = [
     <a class="skip" href="#main">Skip to content</a>
     <header class="site-header">
       <div class="wrap bar">
-        <a class="mark" href="/">Waterfallshome</a>
+        <a class="mark" href="/"><img src="/logo.png" alt="" width="40" height="40" />Waterfallshome</a>
         <nav aria-label="Main">
           {nav.map((n) => (
             <a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>
@@ -86,7 +86,9 @@ const nav = [
   .mark {
     font-family: var(--display); font-variation-settings: 'wdth' 62; font-weight: 800;
     font-size: 1.5rem; letter-spacing: -0.01em; color: var(--ink); text-decoration: none; margin: 0;
+    display: inline-flex; align-items: center; gap: 0.6rem;
   }
+  .mark img { width: 40px; height: 40px; }
   nav { display: flex; align-items: center; gap: 1.5rem; font-family: var(--display); font-variation-settings: 'wdth' 90; font-size: 1rem; }
   nav a { color: var(--ink); text-decoration: none; }
   nav a[aria-current='page'] { text-decoration: underline; text-decoration-color: var(--bark); text-decoration-thickness: 2px; text-underline-offset: 0.35em; }

@@ -22,6 +22,7 @@ import { properties } from '../../data/properties';
           <span class="go">See {p.name}</span>
         </div>
       </a>
+      <p class="book-row"><a class="button" href={p.bookingUrl}>Check dates for {p.name}</a></p>
     ))}
   </div>
 </Base>
@@ -29,6 +30,7 @@ import { properties } from '../../data/properties';
 <style>
   .head { padding-block: 3.5rem 2rem; }
   .list { display: grid; gap: 4rem; }
+  .book-row { margin: -2.5rem 0 0; display: flex; justify-content: flex-end; }
   .row { display: grid; grid-template-columns: 1.3fr 1fr; gap: 2.5rem; align-items: center; color: var(--ink); text-decoration: none; }
   .row:nth-child(even) img { order: 2; }
   .row img { aspect-ratio: 3 / 2; object-fit: cover; width: 100%; }

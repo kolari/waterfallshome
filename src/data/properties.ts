@@ -4,7 +4,9 @@
 const img = (property: string, id: string) =>
   `https://assets.hospitable.com/property_images/${property}/${id}.jpg`;
 
-export const BOOKING_HOME = 'https://book.waterfallshome.com/';
+// Generic "book" buttons send guests to our own stays page first, so they never land on
+// the Hospitable homepage hero. Property buttons go straight to each property's booking page.
+export const BOOKING_HOME = '/stays/';
 
 export type Property = {
   slug: string;
