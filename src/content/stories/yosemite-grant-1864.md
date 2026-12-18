@@ -4,6 +4,8 @@ description: 'Why Lincoln handed Yosemite Valley and the Mariposa Grove to Calif
 date: 2026-12-18
 draft: false
 tags: ['history', 'yosemite']
+image: '/photos/mariposa-grove-entrance-sign.jpg'
+imageAlt: 'Wooden sign reading "Mariposa Grove of Giant Sequoias" hanging from a log beam beside a granite pillar, with tall sequoias behind'
 sources:
   - title: 'National Park Service, "Yosemite Grant Act of 1864," Yosemite National Park'
     url: 'https://www.nps.gov/yose/learn/management/yosemite-grant-act-of-1864.htm'
