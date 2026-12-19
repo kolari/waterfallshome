@@ -123,17 +123,28 @@ Every story must stand on its own, so a reader can arrive from Google on any sto
 - Mention real places by full name the first time ("Fresno Flats Historical Village", "Mariposa Grove of Giant Sequoias").
 - Distances and drive times must match `src/data/properties.ts`: about 10 minutes to downtown Oakhurst, about 30 minutes to the south entrance, about 1 hour to Yosemite Valley with no traffic.
 
-## Content plan (work through in order unless told otherwise)
+## Content plan and tracker
 
-1. The 1864 Yosemite Grant (`history`, `yosemite`)
-2. Driving to Yosemite's south entrance: timing, reservations, parking (`trip-planning`, `yosemite`)
-3. Waterfall season: when Nelder Creek and Yosemite's falls run strongest (`seasons`, `nature`)
-4. The Madera Sugar Pine flume and the Yosemite Mountain Sugar Pine Railroad (`history`)
-5. The Mariposa Grove and Galen Clark (`yosemite`, `history`)
-6. Dark skies: stargazing near the south entrance (`nature`, `trip-planning`)
-7. The Chukchansi and Southern Sierra Miwok: the Wassama Round House and living culture (`history`, `oakhurst`)
-8. Fall and winter near the south gate (`seasons`, `trip-planning`)
-9. Bass Lake: history and a day trip (`oakhurst`, `trip-planning`)
+The plan lives in the **Social Media Content Tracker** Google Sheet, not in this file:
+https://docs.google.com/spreadsheets/d/1LX9QwdEYS02K-ICOwyG4gsWTPK4Ba4uePxYWjhW8hIQ/edit?gid=1516456802
+
+- **Cadence: one story a week.** Pick the "In the Hopper" row with the earliest Date / Target. Skip a week rather than publish something thin.
+- **Seasonal stories go out 4 to 6 weeks before the season**, so they are live while people plan trips.
+- **Refresh before adding.** Before a seasonal story's season comes around again, update it (dates, rules, photos) and set `updated:` instead of writing a new one.
+- **Check the site before drafting.** If a story on the topic already exists in `src/content/stories/`, revise it or pick another row.
+
+### Keep the sheet in sync (required)
+
+Whoever changes a story's state updates its row in the same step. The repo is the source of truth for what is live; the sheet is the plan.
+
+| When | Update the row |
+| --- | --- |
+| You open a PR | Status `Drafted`; Notes: the PR link |
+| A PR is merged | Status `Published`; Date: merge date; Notes: `Live on https://waterfallshome.com/stories/<slug>/` |
+| You revise a live story | Notes: what changed and the new `updated:` date |
+| A new idea comes up | New row, Status `In the Hopper`, tags from the allowed list, a target date |
+
+Use one row per story. Never delete rows; mark them instead.
 
 ## Checklist before opening a PR
 
@@ -147,3 +158,4 @@ Every story must stand on its own, so a reader can arrive from Google on any sto
 - [ ] At least one link to another story and one to a stay page, if it fits
 - [ ] No copied sentences; at most one short quote per source
 - [ ] PR description lists sources and anything unverified
+- [ ] Tracker row updated (Status `Drafted`, PR link in Notes)
