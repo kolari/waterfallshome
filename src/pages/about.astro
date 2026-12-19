@@ -2,19 +2,35 @@
 import Base from '../layouts/Base.astro';
 import { BOOKING_HOME } from '../data/properties';
 ---
-<Base title="About your hosts" description="Who runs Waterfallshome, and why we chose Oakhurst.">
+<Base title="About your hosts" description="Meet Maya and Pree, the family behind Waterfallshome: artists, makers and nature lovers hosting three stays near Yosemite's south entrance.">
   <article class="wrap prose page">
     <h1>About us</h1>
 
-    <!-- TODO: replace with your own story. Who you are, why Oakhurst, how you found the waterfall house, what you made for the houses. -->
-    <p>[Your names and a line about who you are.]</p>
-    <p>We made much of the furniture and art in our houses ourselves. We wanted places that feel lived in and made by hand, not staged.</p>
-    <p>We answer messages ourselves. If you have a question about the houses, the park or the drive, ask us.</p>
+    <figure class="portrait">
+      <img src="/photos/maya-pree-family-marin-headlands.jpg" alt="Pree, Maya and their two daughters smiling in a selfie above the Golden Gate Bridge at sunset" width="1600" height="1200" loading="eager" />
+    </figure>
 
-    <p><a class="button" href={BOOKING_HOME}>Check dates</a></p>
+    <p class="lede">We're Maya and Pree. We run Waterfallshome together, and we answer every message ourselves.</p>
+
+    <p>Pree is an artist, designer and beekeeper. Maya is a tech person, trail runner and singer. We moved to California with our two daughters about ten years ago, and we've been chasing national parks ever since. If we could live in the mountains all the time, we would.</p>
+
+    <p>Oakhurst is our compromise. It sits in the foothills, about 30 minutes from Yosemite's south entrance, and the Waterfall House has Nelder Creek running right past the deck. The land came with its own history: <a href="/stories/rodger-jensen-waterfall-house/">a B-29 pilot once owned our waterfall</a>, and we're the fourth owners of the house.</p>
+
+    <p>We made much of the furniture and art in the houses ourselves. We wanted places that feel lived in and made by hand, not staged. For the last three years the houses have also hosted Upstream, an artist residency we run with friends.</p>
+
+    <p>We care about keeping this place the way nature meant it. Leave the creek as you found it, look up at the stars, and ask us anything about the houses, the park or the drive.</p>
+
+    <p class="actions">
+      <a class="button" href={BOOKING_HOME}>Check dates</a>
+      <a href="/stories/">Read the stories</a>
+    </p>
   </article>
 </Base>
 
 <style>
   .page { padding-block: 3.5rem; }
+  .portrait { margin: 1.5rem 0 2rem; }
+  .portrait img { width: 100%; height: auto; border-radius: 16px; display: block; }
+  .lede { font-size: 1.15rem; color: var(--ink, #260E43); }
+  .actions { display: flex; gap: 1.5rem; align-items: center; flex-wrap: wrap; margin-top: 2rem; }
 </style>
